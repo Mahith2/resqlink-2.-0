@@ -3,174 +3,404 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ResQLink 2.0 | Smart Mine Rescue</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c0b">
+<title>RESQLINK 2.0 | Mission Control</title>
 <style>
+:root{
+--bg:#080c0b;--panel:#111a16;--line:#263a30;
+--green:#65ed91;--orange:#ff9a60;--blue:#65baff;
+--muted:#94a69a;--white:#eff7f0;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080e0c;color:#edf5ef;font-family:Arial,sans-serif;line-height:1.6}
-header{padding:18px 7%;border-bottom:1px solid #294133;display:flex;justify-content:space-between}
-.logo{font-size:21px;font-weight:bold;color:#65e58a}
-.hero{padding:85px 7%;background:radial-gradient(ellipse at top right,#17452c,#080e0c 65%)}
-.tag{color:#65e58a;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(42px,8vw,75px);line-height:1.08;margin:18px 0}
-h1 span{color:#65e58a}
-p{color:#b8c8bd}
-.btn{display:inline-block;background:#65e58a;color:#07110a;padding:12px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:55px 7%}
-h2{font-size:30px;margin-bottom:25px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:#121e18;border:1px solid #294133;padding:23px;border-radius:13px}
-.card h3{color:#65e58a;margin-top:0}
-.number{font-size:35px;color:#65e58a;font-weight:bold}
-.timeline{border-left:2px solid #65e58a;padding-left:22px;margin-left:8px}
-.event{margin:25px 0}
-.event h3{margin-bottom:4px}
-footer{padding:30px 7%;border-top:1px solid #294133;color:#9aab9f}
-.orange{color:#ff9565}
-.blue{color:#69b8ff}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--bg);color:var(--white);
+font-family:Arial,Helvetica,sans-serif;line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{
+position:sticky;top:0;z-index:10;
+background:#080c0bed;backdrop-filter:blur(16px);
+border-bottom:1px solid var(--line);
+padding:13px 6%;display:flex;justify-content:space-between;
+align-items:center;
+}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}
+.logo span{color:var(--green)}
+.live{font-size:10px;color:var(--green);letter-spacing:2px}
+.hero{
+padding:75px 7% 65px;
+background:radial-gradient(ellipse at 80% 5%,#19442d,transparent 55%);
+}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--green);font-weight:bold}
+h1{font-size:clamp(45px,9vw,83px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
+h1 span{color:var(--green)}
+.lead{max-width:700px;color:#b5c5ba;font-size:17px}
+.btn{
+border:1px solid var(--green);background:var(--green);
+color:#07100a;padding:12px 18px;border-radius:7px;
+font-weight:bold;display:inline-block;margin:10px 8px 0 0;
+}
+.btn.outline{background:transparent;color:var(--green)}
+section{padding:48px 7%}
+.heading{margin-bottom:23px}
+.heading small{color:var(--green);letter-spacing:2px;font-size:10px;font-weight:bold}
+h2{font-size:29px;margin:5px 0}
+.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{
+background:linear-gradient(145deg,#14201a,#0d1511);
+border:1px solid var(--line);border-radius:13px;padding:20px;
+}
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{color:var(--muted);font-size:13px;margin:0}
+.metric{font-size:30px;font-weight:800;color:var(--green)}
+.label{font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.bar{height:5px;background:#26372d;border-radius:9px;margin-top:15px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);width:75%}
+.panel{
+background:#0c1410;border:1px solid var(--line);
+border-radius:13px;padding:20px;overflow:hidden;
+}
+.paneltop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.badge{font-size:10px;border:1px solid #31513c;color:var(--green);padding:4px 8px;border-radius:4px}
+.tunnel{
+background:repeating-linear-gradient(0deg,#101a14,#101a14 38px,#17231c 39px);
+border:1px solid #304638;border-radius:10px;padding:25px 10px;
+}
+.nodes{display:flex;align-items:center;justify-content:space-around;gap:5px;flex-wrap:wrap}
+.node{
+background:#193426;border:1px solid #477b57;border-radius:8px;
+padding:12px 9px;text-align:center;font-size:11px;min-width:65px;
+}
+.node.active{box-shadow:0 0 16px #65ed9140;border-color:var(--green)}
+.node small{display:block;color:var(--green)}
+.arrow{color:var(--green);font-size:20px}
+.alert{
+border-left:3px solid var(--orange);
+background:#261b14;padding:14px;border-radius:5px;margin-top:12px;
+font-size:13px;
+}
+.greenalert{border-color:var(--green);background:#12251a}
+.timeline{border-left:2px solid #426b4d;padding-left:22px;margin-left:8px}
+.event{position:relative;margin:24px 0}
+.event:before{content:"";position:absolute;left:-28px;top:8px;width:10px;height:10px;background:var(--green);border-radius:50%}
+.event p{color:var(--muted);font-size:13px}
+pre{
+white-space:pre-wrap;word-break:break-word;
+color:var(--green);font-size:12px;background:#080f0b;
+padding:15px;border-radius:8px;border:1px solid var(--line);
+}
+.rover{
+min-height:150px;display:grid;place-items:center;
+background:radial-gradient(ellipse,#193a28,#0b120e);
+border:1px solid var(--line);border-radius:10px;
+}
+.rovericon{font-size:58px;filter:drop-shadow(0 0 12px #65ed9160)}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.controls button{
+background:#18271e;color:var(--green);
+border:1px solid #42654b;padding:10px 15px;border-radius:7px;
+}
+.controls button:active{background:#31573b}
+footer{padding:35px 7%;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.disclaimer{color:var(--orange);font-size:12px}
+#report{min-height:100px}
+@media(max-width:550px){
+.hero{padding-top:55px}
+section{padding:38px 6%}
+.nodes{gap:8px}
+.arrow{display:none}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">ResQLink 2.0</div>
-<div>PROJECT 2027</div>
+<div class="logo">RESQ<span>LINK</span> 2.0</div>
+<div class="live">● MISSION CONTROL</div>
 </header>
 
 <div class="hero">
-<div class="tag">SRUJANA TECH FEST · MINING ENGINEERING</div>
-<h1>Smart Mine<br>Rescue <span>System.</span></h1>
-<p>A connected miner-tracking and rescue-rover concept designed to improve underground incident awareness and support remote rescue operations.</p>
-<a href="#system" class="btn">EXPLORE THE SYSTEM ↓</a>
+<div class="eyebrow">SRUJANA TECH FEST 2027 · MINING ENGINEERING</div>
+<h1>BEYOND THE<br><span>SURFACE.</span></h1>
+<p class="lead">
+Intelligent Mine Rescue & Response System.
+Connecting miner tracking, wireless communication,
+safety monitoring, robotics and local AI into one
+integrated rescue-support concept.
+</p>
+<a href="#command" class="btn">ENTER MISSION CONTROL ↗</a>
+<a href="#architecture" class="btn outline">EXPLORE ARCHITECTURE</a>
 </div>
 
 <section>
-<h2>Project Overview</h2>
+<div class="heading">
+<small>01 / PROJECT BRIEFING</small>
+<h2>The Mission</h2>
+<p class="sub">A technology-driven approach to underground miner awareness.</p>
+</div>
 <div class="grid">
 <div class="card">
-<div class="number">01</div>
-<h3>Miner Tracking</h3>
-<p>Helmet nodes transmit periodic heartbeat signals through tunnel wall nodes to a surface dashboard.</p>
+<div class="metric">01</div>
+<h3>Track</h3>
+<p>Identify the last-seen zone of miners using helmet and tunnel communication nodes.</p>
 </div>
 <div class="card">
-<div class="number">02</div>
-<h3>Safety Monitoring</h3>
-<p>SOS alerts, gas detection and fall-detection workflows help identify potential emergencies.</p>
+<div class="metric">02</div>
+<h3>Detect</h3>
+<p>Develop SOS, gas detection and fall-detection alert workflows.</p>
 </div>
 <div class="card">
-<div class="number">03</div>
-<h3>Rescue Rover</h3>
-<p>A remotely operated rover carries a camera and gas sensor to investigate the last-seen zone.</p>
+<div class="metric">03</div>
+<h3>Respond</h3>
+<p>Use a remotely operated rover to investigate a reported location.</p>
 </div>
 </div>
 </section>
 
-<section id="system">
+<section id="command">
+<div class="heading">
+<small>02 / COMMAND INTERFACE</small>
+<h2>Mission Control Dashboard</h2>
+<p class="sub">Interactive demonstration environment · Simulated telemetry</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="label">NETWORK STATUS</div>
+<div class="metric">ONLINE*</div>
+<p>Illustrative system state</p>
+</div>
+<div class="card">
+<div class="label">DEMO MINER ID</div>
+<div class="metric">M-001</div>
+<p>Sample miner profile</p>
+</div>
+<div class="card">
+<div class="label">LAST SEEN ZONE</div>
+<div class="metric" id="zone">NODE 02</div>
+<p>Simulated location</p>
+</div>
+<div class="card">
+<div class="label">ALERT STATUS</div>
+<div class="metric" id="alertstatus">NORMAL</div>
+<p id="alertdesc">No simulated alerts active</p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<div class="paneltop">
+<strong>UNDERGROUND NETWORK MAP</strong>
+<span class="badge">SIMULATION</span>
+</div>
+<div class="tunnel">
+<div class="nodes">
+<div class="node">SURFACE<small>Gateway</small></div>
+<div class="arrow">←</div>
+<div class="node">NODE 01<small>Relay</small></div>
+<div class="arrow">←</div>
+<div class="node active">NODE 02<small>Last seen</small></div>
+<div class="arrow">←</div>
+<div class="node">NODE 03<small>Relay</small></div>
+</div>
+</div>
+<div class="controls">
+<button onclick="moveMiner()">Simulate Miner Ping</button>
+<button onclick="triggerSOS()">Simulate SOS</button>
+<button onclick="clearAlert()">Reset Simulation</button>
+</div>
+<div id="alertbox" class="alert greenalert" style="display:none">
+SIMULATED EVENT
+</div>
+</div>
+</section>
+
+<section id="architecture">
+<div class="heading">
+<small>03 / SYSTEM ENGINEERING</small>
 <h2>System Architecture</h2>
+<p class="sub">A layered architecture designed for underground communication and surface response.</p>
+</div>
 <div class="grid">
 <div class="card">
 <h3>Helmet Node</h3>
-<p>Sends an I'm-alive heartbeat every few seconds.</p>
+<p>ESP32-based concept transmitting periodic heartbeat signals.</p>
 </div>
 <div class="card">
-<h3>Wall Nodes</h3>
-<p>Relay wireless messages node-to-node toward the surface.</p>
+<h3>Wall Relay Nodes</h3>
+<p>ESP-NOW communication between tunnel nodes and surface gateway.</p>
 </div>
 <div class="card">
 <h3>Surface Gateway</h3>
-<p>ESP32 gateway connected to a laptop running a Flask dashboard.</p>
+<p>ESP32 gateway with a Python Flask monitoring dashboard.</p>
+</div>
+<div class="card">
+<h3>Safety Layer</h3>
+<p>SOS input, gas sensing and fall-detection workflow.</p>
 </div>
 <div class="card">
 <h3>Rescue Rover</h3>
-<p>Remote control, camera feed and gas sensing.</p>
+<p>Remote driving, camera feed and gas sensor payload.</p>
+</div>
+<div class="card">
+<h3>Local AI</h3>
+<p>Offline laptop model for incident reports and alert assistance.</p>
 </div>
 </div>
 </section>
 
 <section>
-<h2>Technology Stack</h2>
+<div class="heading">
+<small>04 / ROBOTICS</small>
+<h2>Rescue Rover Interface</h2>
+<p class="sub">Concept interface for the remotely operated rover.</p>
+</div>
 <div class="grid">
-<div class="card">
-<h3>Communication</h3>
-<p>ESP32 + ESP-NOW. LoRa may be evaluated for extended range.</p>
+<div class="rover">
+<div class="rovericon">🤖</div>
 </div>
 <div class="card">
-<h3>Dashboard</h3>
-<p>Python Flask web application displaying miner last-seen information and alerts.</p>
+<div class="label">ROVER TELEMETRY</div>
+<h3 id="roverstate">STANDBY</h3>
+<p id="rovermessage">Waiting for a demonstration command.</p>
+<div class="controls">
+<button onclick="rover('Forward')">↑ Forward</button>
+<button onclick="rover('Left')">← Left</button>
+<button onclick="rover('Right')">Right →</button>
+<button onclick="rover('Stop')">■ Stop</button>
 </div>
-<div class="card">
-<h3>Artificial Intelligence</h3>
-<p>Small local laptop model for incident summaries and gas-alert assistance.</p>
-</div>
-<div class="card">
-<h3>Rover Control</h3>
-<p>Remote-driven operation first. Autonomous navigation is an optional extension.</p>
+<p style="margin-top:12px">Control panel is a software simulation, not connected to physical motors.</p>
 </div>
 </div>
 </section>
 
 <section>
-<h2>Development Roadmap</h2>
+<div class="heading">
+<small>05 / ARTIFICIAL INTELLIGENCE</small>
+<h2>Incident Intelligence</h2>
+<p class="sub">Illustrative local AI reporting workflow.</p>
+</div>
+<div class="card">
+<h3>Incident Report Generator</h3>
+<p>Generate an example report from a simulated event.</p>
+<div class="controls">
+<button onclick="generateReport()">Generate Sample Report</button>
+</div>
+<pre id="report">Awaiting demonstration input...</pre>
+</div>
+</section>
+
+<section>
+<div class="heading">
+<small>06 / DEVELOPMENT STRATEGY</small>
+<h2>Mission Roadmap</h2>
+</div>
 <div class="card timeline">
 <div class="event">
-<h3>December 30 — First Link</h3>
-<p>ESP-NOW communication between nodes.</p>
+<h3>DEC 30 · Core Communication</h3>
+<p>Target: first ESP-NOW node link.</p>
 </div>
 <div class="event">
-<h3>January 24 — Core + Safety</h3>
-<p>Dashboard, last-seen tracking, gas alerts and SOS workflow.</p>
+<h3>JAN 24 · Core + Safety</h3>
+<p>Target: dashboard, last-seen tracking, gas and SOS demonstration.</p>
 </div>
 <div class="event">
-<h3>February 14 — Rover</h3>
-<p>Remote-driven rover with camera and gas sensor.</p>
+<h3>FEB 14 · Rover Integration</h3>
+<p>Target: remote control, camera and gas sensing.</p>
 </div>
 <div class="event">
-<h3>End of February — Fest Target</h3>
-<p>AI integration, final testing and presentation. Exact fest date TBC.</p>
+<h3>END OF FEB · TECH FEST</h3>
+<p>Target: AI integration, rehearsals and final demonstration. Exact fest date TBC.</p>
 </div>
 </div>
 </section>
 
 <section>
-<h2>Proposed Demonstration</h2>
-<div class="grid">
-<div class="card">
-<h3>01 · TRACK</h3>
-<p>Show miner heartbeat signals and last-seen location.</p>
+<div class="heading">
+<small>07 / ENGINEERING VISION</small>
+<h2>Beyond the Prototype.</h2>
 </div>
 <div class="card">
-<h3>02 · DETECT</h3>
-<p>Trigger a simulated SOS or controlled gas-sensor test.</p>
+<h2 style="color:var(--green)">Every signal matters.<br>Every miner matters.</h2>
+<p>
+ResQLink 2.0 explores how embedded systems,
+wireless networks, robotics and local artificial
+intelligence can contribute to mine-rescue awareness.
+</p>
 </div>
-<div class="card">
-<h3>03 · RESPOND</h3>
-<p>Operate the rover remotely and display its camera feed.</p>
-</div>
-</div>
-</section>
-
-<section>
-<h2>Project Status</h2>
-<div class="card">
-<h3 class="orange">Development in progress</h3>
-<p>The features and milestones shown are planned targets, not claims of completed testing.</p>
-<p>Team structure, final budget and exact fest date are still to be confirmed.</p>
-</div>
-</section>
-
-<section>
-<div class="card">
-<h2>Our Mission</h2>
-<p>To develop an educational prototype that demonstrates how wireless communication, sensor technology, robotics and local AI can work together to support mine-rescue awareness.</p>
-</div>
-<p class="orange">Safety disclaimer: This is an educational prototype, not a certified mine-safety system. It must not be relied upon for real emergency response.</p>
+<p class="disclaimer">
+IMPORTANT: ResQLink 2.0 is an educational prototype concept.
+Dashboard events and rover controls are simulated.
+It is not a certified mine-safety system and must not
+be used for real emergency response.
+</p>
 </section>
 
 <footer>
-<strong>ResQLink 2.0</strong><br>
+<strong>RESQLINK 2.0</strong><br>
+Smart Mine Rescue & Response System<br>
 Srujana Tech Fest 2027 · Mining Engineering<br>
-Smart Mine Rescue System · Project Proposal
+<small>Project proposal and demonstration interface.</small>
 </footer>
 
+<script>
+let node=2;
+let currentAlert=false;
+
+function moveMiner(){
+node=node===3?1:node+1;
+document.getElementById('zone').textContent='NODE 0'+node;
+document.getElementById('alertbox').style.display='block';
+document.getElementById('alertbox').textContent=
+'DEMO: Miner heartbeat received. Last seen updated to NODE 0'+node+'.';
+document.getElementById('alertbox').className='alert greenalert';
+document.getElementById('report').textContent=
+'Sample heartbeat received at NODE 0'+node+'.';
+}
+
+function triggerSOS(){
+currentAlert=true;
+document.getElementById('alertstatus').textContent='SOS ALERT';
+document.getElementById('alertdesc').textContent='Simulated emergency event';
+document.getElementById('alertbox').style.display='block';
+document.getElementById('alertbox').textContent=
+'⚠ SIMULATED SOS: Emergency signal received from demo miner M-001. Surface team notification workflow activated.';
+document.getElementById('alertbox').className='alert';
+document.getElementById('report').textContent=
+'DEMO INCIDENT REPORT\n\nMiner ID: M-001\nEvent: Simulated SOS\nLast seen: NODE 0'+node+
+'\nStatus: Demonstration only\nRecommended workflow: Verify alert, communicate with the miner if possible, and follow authorized emergency procedures.';
+}
+
+function clearAlert(){
+currentAlert=false;
+node=2;
+document.getElementById('zone').textContent='NODE 02';
+document.getElementById('alertstatus').textContent='NORMAL';
+document.getElementById('alertdesc').textContent='No simulated alerts active';
+document.getElementById('alertbox').style.display='none';
+document.getElementById('report').textContent='Awaiting demonstration input...';
+document.getElementById('roverstate').textContent='STANDBY';
+document.getElementById('rovermessage').textContent='Simulation reset.';
+}
+
+function rover(direction){
+document.getElementById('roverstate').textContent=direction.toUpperCase();
+document.getElementById('rovermessage').textContent=
+'Simulated rover command: '+direction+'. No physical rover connected.';
+}
+
+function generateReport(){
+document.getElementById('report').textContent=
+'RESQLINK 2.0 — SAMPLE INCIDENT REPORT\n\n'+
+'Report ID: DEMO-001\nMiner: M-001\nLast-seen zone: NODE 0'+node+
+'\nAlert state: '+(currentAlert?'SIMULATED SOS':'NORMAL')+
+'\nRover state: '+document.getElementById('roverstate').textContent+
+'\n\nThis is an illustrative report generated by the website simulation. It is not live sensor data or an actual AI diagnosis.';
+}
+</script>
 </body>
 </html>
